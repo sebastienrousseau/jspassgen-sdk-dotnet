@@ -16,6 +16,12 @@ The version follows the jspassgen suite and moves by `0.0.1`.
   asset attached to a release has its SHA-256 in the notes. The 0.0.23
   and 0.0.24 notes omitted it; the 0.0.24 notes were corrected.
 
+### Changed
+
+- Build tooling: SonarAnalyzer.CSharp moves from 10.36.0.15337 to
+  10.37.0.15768 and the CycloneDX .NET tool from 6.3.1 to 6.3.2. The
+  library itself is unchanged.
+
 ## [0.0.24] - 2026-11-21
 
 The suite's third lockstep release. The library's API and behaviour
