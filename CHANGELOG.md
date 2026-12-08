@@ -31,6 +31,9 @@ The version follows the jspassgen suite and moves by `0.0.1`.
 - Dependabot proposes .NET SDK updates (the `dotnet-sdk` ecosystem,
   weekly). Each pull request is folded into the release branch together
   with `mise.toml` and the lock files regenerated on the new SDK.
+- `mise.toml` pins Node.js 24.23.0 instead of the floating `24`. It
+  bundles npm 11.21.3, which knows the `min-release-age` setting;
+  npm 11.9.0 (Node.js 24.14.0) warns that it is an unknown config.
 
 ## [0.0.25] - 2026-12-08
 

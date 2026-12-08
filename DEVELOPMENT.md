@@ -12,7 +12,7 @@ change; [AGENTS.md](AGENTS.md) lists the rules that must not drift.
 | Tool | Version | Used for |
 | :--- | :--- | :--- |
 | .NET SDK | 10.0.405, exactly (`global.json`, `mise.toml`) | Build, tests, coverage, pack |
-| Node.js | 24 (`mise.toml`; CI uses 22) | markdownlint |
+| Node.js | 24.23.0, with npm 11.21.3 (`mise.toml`; CI uses 22) | markdownlint |
 | Python | 3.12 | codespell, REUSE, the Halstead check |
 
 `mise install` gives the pinned .NET SDK and Node. Every NuGet package
