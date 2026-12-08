@@ -25,6 +25,9 @@ The version follows the jspassgen suite and moves by `0.0.1`.
   in the library's lock file and fail CI's locked restore. Building
   now needs exactly SDK 10.0.405, and moving it is a deliberate change
   of `global.json`, `mise.toml` and the lock files together.
+- `scripts/verify-release-versions` (`make verify-versions`, CI's
+  Release versions agree job) also fails when `mise.toml` pins another
+  .NET SDK than `global.json`.
 
 ## [0.0.25] - 2026-12-08
 

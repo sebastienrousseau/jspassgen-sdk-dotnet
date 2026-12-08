@@ -28,8 +28,9 @@ in the commit body.
 every `dotnet` command in the repository runs on exactly that SDK. When
 it is not installed, `dotnet` stops with "A compatible .NET SDK was not
 found" instead of picking another one. `mise.toml` pins the same
-version for local work, and in CI `actions/setup-dotnet` installs it
-from `global-json-file`.
+version for local work, and `make verify-versions` fails when the two
+differ. In CI, `actions/setup-dotnet` installs that SDK from
+`global-json-file`.
 
 The pin is exact because the SDK reaches the lock files: the library
 sets `IsTrimmable` and `IsAotCompatible`, so restore adds the implicit
@@ -53,7 +54,7 @@ with `dotnet restore Jspassgen.slnx --force-evaluate`, and check that
 | Unit tests with 100 % line and branch coverage | `make coverage` | `ci.yml` Build and unit tests |
 | Package build with package validation | `make pack` | `ci.yml` Build and unit tests (Linux) |
 | Vulnerable packages | `make audit` | `ci.yml` Vulnerable packages |
-| Version references agree | `make verify-versions` | `ci.yml` Release versions agree |
+| Version references agree; `mise.toml` and `global.json` pin one SDK | `make verify-versions` | `ci.yml` Release versions agree |
 | Halstead difficulty ≤ 30 | `make halstead` | `ci.yml` Complexity |
 | markdownlint, codespell, REUSE | `make docs-lint` | `docs-lint.yml` |
 | Signed-off-by on every commit | `git log --format=%B` | `dco.yml` |
