@@ -2,11 +2,12 @@
 
 # Roadmap
 
-The current version is `0.0.25`, released 2026-12-08: the jspassgen
-suite's fourth lockstep release, in which every member ships at
-`0.0.25`. `0.0.24`, released 2026-11-21, was the third, `0.0.23`,
-released 2026-11-20, the second, and `0.0.22`, released 2026-11-18,
-the first. The order of work follows jspassgen's
+The next version is `0.0.26`, in development on `feat/v0.0.26`. The
+latest release is `0.0.25`, released 2026-12-08: the jspassgen suite's
+fourth lockstep release, in which every member ships at `0.0.25`.
+`0.0.24`, released 2026-11-21, was the third, `0.0.23`, released
+2026-11-20, the second, and `0.0.22`, released 2026-11-18, the first.
+The order of work follows jspassgen's
 [ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/adr/0001-ecosystem-lockstep.md).
 
 | Step | Where | Status |
