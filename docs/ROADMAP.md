@@ -20,5 +20,5 @@ The order of work follows jspassgen's
 | Release workflow and NuGet trusted publishing of `Jspassgen` | here | Done; first used for 0.0.22 |
 | First suite release; status `active` in `docs/ecosystem.json` | all members | Done: 0.0.22 released; every member `active` since jspassgen 0.0.23 |
 
-`Jspassgen` 0.0.22, 0.0.23 and 0.0.24 are on NuGet; none generates
-passwords until the generators are ported.
+`Jspassgen` 0.0.22, 0.0.23, 0.0.24 and 0.0.25 are on NuGet; none
+generates passwords until the generators are ported.

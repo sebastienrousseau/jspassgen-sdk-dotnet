@@ -10,6 +10,11 @@ The version follows the jspassgen suite and moves by `0.0.1`.
 
 ## [0.0.26] - Unreleased
 
+### Fixed
+
+- The roadmap lists 0.0.25 among the `Jspassgen` versions on NuGet; it
+  still stopped at 0.0.24 after 0.0.25 was published.
+
 ### Changed
 
 - The version is `0.0.26`, in lockstep with the jspassgen suite.
