@@ -36,6 +36,11 @@ are unchanged from 0.0.24.
   from 4.39.3 to 4.39.5, actions/setup-node from 7.1.0 to 7.2.0 and
   ossf/scorecard-action from 2.5.0 to 2.6.0, each pinned by commit
   SHA.
+- The .NET SDK pin (`global.json`, `mise.toml`) moves from 10.0.404
+  to 10.0.405 (runtime 10.0.16), and the library's lock file records
+  Microsoft.NET.ILLink.Tasks 10.0.16 instead of 10.0.15. CI installs
+  the newest 10.0 SDK, and its locked restore failed against the old
+  entry.
 
 ## [0.0.24] - 2026-11-21
 
