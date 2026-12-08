@@ -70,7 +70,7 @@ version.
 
 ## Requirements
 
-- .NET 10 (`net10.0`). Building needs the .NET SDK 10.0.404 or a later
+- .NET 10 (`net10.0`). Building needs the .NET SDK 10.0.405 or a later
   10.0 feature band (`global.json`); `mise install` gives the pinned SDK.
 - CI builds and tests on Linux, Windows and macOS (GitHub-hosted
   `*-latest` runners).

@@ -11,7 +11,7 @@ change; [AGENTS.md](AGENTS.md) lists the rules that must not drift.
 
 | Tool | Version | Used for |
 | :--- | :--- | :--- |
-| .NET SDK | 10.0.404 (`global.json`, `mise.toml`) | Build, tests, coverage, pack |
+| .NET SDK | 10.0.405 (`global.json`, `mise.toml`) | Build, tests, coverage, pack |
 | Node.js | 24 (`mise.toml`; CI uses 22) | markdownlint |
 | Python | 3.12 | codespell, REUSE, the Halstead check |
 
