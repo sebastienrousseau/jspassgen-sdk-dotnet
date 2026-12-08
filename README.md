@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/jspassgen/main/.github/assets/logo.svg" alt="jspassgen logo" width="128" />
+  <img src="https://cloudcdn.pro/jspassgen/v1/logos/jspassgen.svg" alt="jspassgen logo" width="128" />
 </p>
 
 <h1 align="center">jspassgen-sdk-dotnet</h1>
@@ -70,7 +70,7 @@ version.
 
 ## Requirements
 
-- .NET 10 (`net10.0`). Building needs the .NET SDK 10.0.404 or a later
+- .NET 10 (`net10.0`). Building needs the .NET SDK 10.0.405 or a later
   10.0 feature band (`global.json`); `mise install` gives the pinned SDK.
 - CI builds and tests on Linux, Windows and macOS (GitHub-hosted
   `*-latest` runners).
@@ -124,7 +124,7 @@ conformance kit as its generators land.
 | [`jspassgen-sdk-cpp`](https://github.com/sebastienrousseau/jspassgen-sdk-cpp) | Native C++17 port on the OS CSPRNG | C++ programs |
 | [`jspassgen.github.io`](https://github.com/sebastienrousseau/jspassgen.github.io) | Source of [jspassgen.com](https://jspassgen.com) | Evaluating the suite |
 
-Every member ships at 0.0.24, the suite's third lockstep release: the
+Every member ships at 0.0.25, the suite's fourth lockstep release: the
 core, CLI, MCP and LSP servers on npm, the Python, Rust, Java and .NET
 SDKs on PyPI, crates.io, Maven Central and NuGet, and the C++ SDK and
 the site as GitHub releases. The table gives each member's purpose, and

@@ -2,5 +2,5 @@
 # The toolchain, pinned: `mise install` gives the .NET SDK global.json
 # names, and Node 24 for markdownlint.
 [tools]
-dotnet = "10.0.404"
+dotnet = "10.0.405"
 node = "24"

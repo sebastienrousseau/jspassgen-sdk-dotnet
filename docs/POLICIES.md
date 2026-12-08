@@ -7,7 +7,7 @@
 | Item | Floor | Enforced by |
 | :--- | :--- | :--- |
 | Target framework | `net10.0` | `<TargetFramework>` in every project |
-| SDK to build | .NET SDK 10.0.404 | `global.json` (roll forward within the feature band), `mise.toml` |
+| SDK to build | .NET SDK 10.0.405 | `global.json` (roll forward to a later 10.0 patch or feature band), `mise.toml` |
 | Platforms tested | Linux, Windows and macOS, on the GitHub-hosted `*-latest` runners | `ci.yml` build matrix |
 
 The floor is a .NET release Microsoft supports. It moves:
