@@ -14,8 +14,7 @@
 
     <!-- Packed in CI and by `make check` on every change, to keep the
          package metadata valid. Only the release workflow publishes it
-         (.github/workflows/release.yml, on a signed v<Version> tag);
-         nothing has been published yet. -->
+         (.github/workflows/release.yml, on a signed v<Version> tag). -->
     <IsPackable>true</IsPackable>
     <EnablePackageValidation>true</EnablePackageValidation>
     <PackageId>Jspassgen</PackageId>
