@@ -45,6 +45,14 @@ Install the new SDK (`mise install`), regenerate the lock files on it
 with `dotnet restore Jspassgen.slnx --force-evaluate`, and check that
 `CI=true dotnet restore Jspassgen.slnx --locked-mode --force` passes.
 
+Dependabot (`dotnet-sdk`, weekly) opens a pull request into `main` for
+each new SDK release. It moves `global.json` only, so its own CI fails
+the version check, and the locked restore too when the new SDK asks for
+another `Microsoft.NET.ILLink.Tasks`. Do not merge it: fold it into
+`feat/v<next-version>` together with `mise.toml` and the lock files
+regenerated on the new SDK, as above, once the release is at least
+seven days old, and close it with a link to the release pull request.
+
 ## Every CI gate, locally
 
 | Gate | Local command | CI |

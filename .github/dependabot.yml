@@ -14,6 +14,22 @@ updates:
       prefix: "chore"
       include: "scope"
 
+  # The .NET SDK in global.json. global.json disables roll-forward, so a
+  # new SDK reaches the repository only through this pull request; it is
+  # folded into feat/v<next-version> with mise.toml and the lock files
+  # regenerated on the new SDK (DEVELOPMENT.md, The .NET SDK pin).
+  - package-ecosystem: "dotnet-sdk"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

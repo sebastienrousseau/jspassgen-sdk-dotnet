@@ -28,6 +28,9 @@ The version follows the jspassgen suite and moves by `0.0.1`.
 - `scripts/verify-release-versions` (`make verify-versions`, CI's
   Release versions agree job) also fails when `mise.toml` pins another
   .NET SDK than `global.json`.
+- Dependabot proposes .NET SDK updates (the `dotnet-sdk` ecosystem,
+  weekly). Each pull request is folded into the release branch together
+  with `mise.toml` and the lock files regenerated on the new SDK.
 
 ## [0.0.25] - 2026-12-08
 
