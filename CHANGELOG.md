@@ -18,6 +18,13 @@ The version follows the jspassgen suite and moves by `0.0.1`.
 ### Changed
 
 - The version is `0.0.26`, in lockstep with the jspassgen suite.
+- `global.json` no longer rolls forward (`"rollForward": "disable"`):
+  the .NET SDK it pins, 10.0.405, is the only one that builds the
+  repository, locally and in CI. A newer SDK installed on a machine or
+  runner can no longer change the `Microsoft.NET.ILLink.Tasks` entry
+  in the library's lock file and fail CI's locked restore. Building
+  now needs exactly SDK 10.0.405, and moving it is a deliberate change
+  of `global.json`, `mise.toml` and the lock files together.
 
 ## [0.0.25] - 2026-12-08
 

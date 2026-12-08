@@ -11,7 +11,7 @@ change; [AGENTS.md](AGENTS.md) lists the rules that must not drift.
 
 | Tool | Version | Used for |
 | :--- | :--- | :--- |
-| .NET SDK | 10.0.405 (`global.json`, `mise.toml`) | Build, tests, coverage, pack |
+| .NET SDK | 10.0.405, exactly (`global.json`, `mise.toml`) | Build, tests, coverage, pack |
 | Node.js | 24 (`mise.toml`; CI uses 22) | markdownlint |
 | Python | 3.12 | codespell, REUSE, the Halstead check |
 
@@ -21,6 +21,28 @@ hashes in each project's `packages.lock.json`; CI restores in locked
 mode. After a package change, regenerate the lock files with
 `dotnet restore --force-evaluate` (never edit them by hand) and say so
 in the commit body.
+
+### The .NET SDK pin
+
+`global.json` names one SDK and sets `"rollForward": "disable"`, so
+every `dotnet` command in the repository runs on exactly that SDK. When
+it is not installed, `dotnet` stops with "A compatible .NET SDK was not
+found" instead of picking another one. `mise.toml` pins the same
+version for local work, and in CI `actions/setup-dotnet` installs it
+from `global-json-file`.
+
+The pin is exact because the SDK reaches the lock files: the library
+sets `IsTrimmable` and `IsAotCompatible`, so restore adds the implicit
+`Microsoft.NET.ILLink.Tasks` package at the version that matches the
+running SDK (10.0.16 for SDK 10.0.405), and `packages.lock.json`
+records it. Under roll-forward, a newer SDK on a machine or runner
+changed that entry, and CI's locked restore failed until the pin moved.
+
+Moving the SDK is a deliberate change on `feat/v<next-version>`: one
+commit moves `global.json`, `mise.toml` and the lock files together.
+Install the new SDK (`mise install`), regenerate the lock files on it
+with `dotnet restore Jspassgen.slnx --force-evaluate`, and check that
+`CI=true dotnet restore Jspassgen.slnx --locked-mode --force` passes.
 
 ## Every CI gate, locally
 
