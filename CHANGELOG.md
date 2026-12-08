@@ -10,17 +10,32 @@ The version follows the jspassgen suite and moves by `0.0.1`.
 
 ## [0.0.25] - Unreleased
 
+The suite's fourth lockstep release. The library's API and behaviour
+are unchanged from 0.0.24.
+
 ### Fixed
 
 - The release notes' checksums list `SHA256SUMS` itself, so every
   asset attached to a release has its SHA-256 in the notes. The 0.0.23
   and 0.0.24 notes omitted it; the 0.0.24 notes were corrected.
+- The csproj comment no longer says nothing is published: `Jspassgen`
+  0.0.22, 0.0.23 and 0.0.24 are on NuGet. The roadmap no longer says
+  the ecosystem `active` status is unset: jspassgen has marked every
+  member active since its 0.0.23.
 
 ### Changed
 
+- The version is `0.0.25`, in lockstep with the jspassgen suite.
+- The README logo loads from cloudcdn.pro instead of
+  raw.githubusercontent.com, as jspassgen's does since 0.0.25.
 - Build tooling: SonarAnalyzer.CSharp moves from 10.36.0.15337 to
-  10.37.0.15768 and the CycloneDX .NET tool from 6.3.1 to 6.3.2. The
-  library itself is unchanged.
+  10.38.0.16364, xunit.runner.visualstudio from 4.0.1 to 4.0.2 and
+  the CycloneDX .NET tool from 6.3.1 to 6.3.2. No new package enters
+  the lock files. The library itself is unchanged.
+- CI actions: github/codeql-action (init, analyze, upload-sarif) moves
+  from 4.39.3 to 4.39.5, actions/setup-node from 7.1.0 to 7.2.0 and
+  ossf/scorecard-action from 2.5.0 to 2.6.0, each pinned by commit
+  SHA.
 
 ## [0.0.24] - 2026-11-21
 
