@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The version follows the jspassgen suite and moves by `0.0.1`.
 
-## [0.0.25] - Unreleased
+## [0.0.25] - 2026-12-08
 
 The suite's fourth lockstep release. The library's API and behaviour
 are unchanged from 0.0.24.
