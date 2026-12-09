@@ -23,6 +23,10 @@ The version follows the jspassgen suite and moves by `0.0.1`.
 
 ### Changed
 
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed.
 - The version is `0.0.26`, in lockstep with the jspassgen suite.
 - `global.json` no longer rolls forward (`"rollForward": "disable"`):
   the .NET SDK it pins, 10.0.405, is the only one that builds the
