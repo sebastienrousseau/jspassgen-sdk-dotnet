@@ -7,10 +7,15 @@
 | Item | Floor | Enforced by |
 | :--- | :--- | :--- |
 | Target framework | `net10.0` | `<TargetFramework>` in every project |
-| SDK to build | .NET SDK 10.0.405 | `global.json` (roll forward to a later 10.0 patch or feature band), `mise.toml` |
+| SDK to build | .NET SDK 10.0.405, exactly | `global.json` (`"rollForward": "disable"`), `mise.toml` |
 | Platforms tested | Linux, Windows and macOS, on the GitHub-hosted `*-latest` runners | `ci.yml` build matrix |
 
-The floor is a .NET release Microsoft supports. It moves:
+The SDK row is an exact pin, not a floor: no other SDK builds the
+repository, and the pin moves with .NET SDK patch releases as
+[DEVELOPMENT.md](../DEVELOPMENT.md) describes under Toolchain.
+
+The target framework floor is a .NET release Microsoft supports. It
+moves:
 
 - only when the current floor reaches end of support, or a newer
   release is needed for a feature the library uses;
