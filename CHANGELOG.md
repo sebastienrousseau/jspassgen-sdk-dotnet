@@ -10,6 +10,12 @@ The version follows the jspassgen suite and moves by `0.0.1`.
 
 ## [0.0.26] - Unreleased
 
+### Added
+
+- The README's Security section links the project's [OpenSSF Best
+  Practices entry](https://www.bestpractices.dev/projects/17856), which
+  reached the passing level on 2026-12-09.
+
 ### Fixed
 
 - The roadmap lists 0.0.25 among the `Jspassgen` versions on NuGet; it

@@ -226,6 +226,9 @@ arguments, as part of the unit tests.
 - CodeQL and OpenSSF Scorecard workflows are configured, and every
   GitHub Action is pinned by commit SHA.
 
+The project holds the
+[OpenSSF Best Practices passing badge](https://www.bestpractices.dev/projects/17856).
+
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ---
