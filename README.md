@@ -58,7 +58,7 @@
 ### As a .NET library
 
 ```xml
-<PackageReference Include="Jspassgen" Version="0.0.25" />
+<PackageReference Include="Jspassgen" Version="0.0.26" />
 ```
 
 The package `Jspassgen` is on NuGet from the first jspassgen suite
@@ -70,8 +70,8 @@ version.
 
 ## Requirements
 
-- .NET 10 (`net10.0`). Building needs the .NET SDK 10.0.405 or a later
-  10.0 feature band (`global.json`); `mise install` gives the pinned SDK.
+- .NET 10 (`net10.0`). Building needs exactly the .NET SDK 10.0.405
+  (`global.json`, no roll-forward); `mise install` gives it.
 - CI builds and tests on Linux, Windows and macOS (GitHub-hosted
   `*-latest` runners).
 - No network access and no third-party runtime dependency.
@@ -124,7 +124,7 @@ conformance kit as its generators land.
 | [`jspassgen-sdk-cpp`](https://github.com/sebastienrousseau/jspassgen-sdk-cpp) | Native C++17 port on the OS CSPRNG | C++ programs |
 | [`jspassgen.github.io`](https://github.com/sebastienrousseau/jspassgen.github.io) | Source of [jspassgen.com](https://jspassgen.com) | Evaluating the suite |
 
-Every member ships at 0.0.25, the suite's fourth lockstep release: the
+Every member ships at 0.0.26, the suite's fifth lockstep release: the
 core, CLI, MCP and LSP servers on npm, the Python, Rust, Java and .NET
 SDKs on PyPI, crates.io, Maven Central and NuGet, and the C++ SDK and
 the site as GitHub releases. The table gives each member's purpose, and
@@ -225,6 +225,9 @@ arguments, as part of the unit tests.
   and has no third-party runtime dependency.
 - CodeQL and OpenSSF Scorecard workflows are configured, and every
   GitHub Action is pinned by commit SHA.
+
+The project holds the
+[OpenSSF Best Practices passing badge](https://www.bestpractices.dev/projects/17856).
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 

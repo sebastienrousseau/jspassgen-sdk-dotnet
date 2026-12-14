@@ -14,6 +14,10 @@
 # Jspassgen --version ...` snippet in Markdown, the bug report form
 # placeholder, docs/ROADMAP.md, and the CHANGELOG (an
 # `## [<version>] - Unreleased` or `## [<version>] - <date>` heading).
+#
+# It also fails when mise.toml's `dotnet` is not the .NET SDK that
+# global.json pins (sdk.version): global.json disables roll-forward, so
+# that SDK is the only one a build may use.
 set -eu
 
 cd "$(dirname "$0")/.."
@@ -79,7 +83,17 @@ if [ -n "$stale" ]; then
   printf '%s\n' "$stale" >&2
 fi
 
+# mise.toml pins the .NET SDK that global.json names.
+sdk=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' global.json 2>/dev/null || true)
+mise_sdk=$(sed -n 's/^dotnet *= *"\([^"]*\)".*/\1/p' mise.toml 2>/dev/null || true)
+if [ -z "$sdk" ]; then
+  err "global.json: no sdk.version found"
+elif [ "$mise_sdk" != "$sdk" ]; then
+  err "mise.toml: dotnet is '$mise_sdk', not global.json's SDK $sdk"
+fi
+
 if [ "$fail" -ne 0 ]; then
   exit 1
 fi
 echo "verify-release-versions: every version reference says $version"
+echo "verify-release-versions: mise.toml and global.json pin .NET SDK $sdk"

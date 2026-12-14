@@ -2,11 +2,12 @@
 
 # Roadmap
 
-The current version is `0.0.25`, released 2026-12-08: the jspassgen
-suite's fourth lockstep release, in which every member ships at
-`0.0.25`. `0.0.24`, released 2026-11-21, was the third, `0.0.23`,
-released 2026-11-20, the second, and `0.0.22`, released 2026-11-18,
-the first. The order of work follows jspassgen's
+The current version is `0.0.26`, released 2026-12-10: the jspassgen
+suite's fifth lockstep release, in which every member ships at
+`0.0.26`. `0.0.25`, released 2026-12-08, was the fourth, `0.0.24`,
+released 2026-11-21, the third, `0.0.23`, released 2026-11-20, the
+second, and `0.0.22`, released 2026-11-18, the first. The order of
+work follows jspassgen's
 [ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/adr/0001-ecosystem-lockstep.md).
 
 | Step | Where | Status |
@@ -19,5 +20,5 @@ the first. The order of work follows jspassgen's
 | Release workflow and NuGet trusted publishing of `Jspassgen` | here | Done; first used for 0.0.22 |
 | First suite release; status `active` in `docs/ecosystem.json` | all members | Done: 0.0.22 released; every member `active` since jspassgen 0.0.23 |
 
-`Jspassgen` 0.0.22, 0.0.23 and 0.0.24 are on NuGet; none generates
-passwords until the generators are ported.
+`Jspassgen` 0.0.22, 0.0.23, 0.0.24, 0.0.25 and 0.0.26 are on NuGet;
+none generates passwords until the generators are ported.

@@ -11,8 +11,8 @@ change; [AGENTS.md](AGENTS.md) lists the rules that must not drift.
 
 | Tool | Version | Used for |
 | :--- | :--- | :--- |
-| .NET SDK | 10.0.405 (`global.json`, `mise.toml`) | Build, tests, coverage, pack |
-| Node.js | 24 (`mise.toml`; CI uses 22) | markdownlint |
+| .NET SDK | 10.0.405, exactly (`global.json`, `mise.toml`) | Build, tests, coverage, pack |
+| Node.js | 24.23.0, with npm 11.21.3 (`mise.toml`; CI uses 22) | markdownlint |
 | Python | 3.12 | codespell, REUSE, the Halstead check |
 
 `mise install` gives the pinned .NET SDK and Node. Every NuGet package
@@ -21,6 +21,37 @@ hashes in each project's `packages.lock.json`; CI restores in locked
 mode. After a package change, regenerate the lock files with
 `dotnet restore --force-evaluate` (never edit them by hand) and say so
 in the commit body.
+
+### The .NET SDK pin
+
+`global.json` names one SDK and sets `"rollForward": "disable"`, so
+every `dotnet` command in the repository runs on exactly that SDK. When
+it is not installed, `dotnet` stops with "A compatible .NET SDK was not
+found" instead of picking another one. `mise.toml` pins the same
+version for local work, and `make verify-versions` fails when the two
+differ. In CI, `actions/setup-dotnet` installs that SDK from
+`global-json-file`.
+
+The pin is exact because the SDK reaches the lock files: the library
+sets `IsTrimmable` and `IsAotCompatible`, so restore adds the implicit
+`Microsoft.NET.ILLink.Tasks` package at the version that matches the
+running SDK (10.0.16 for SDK 10.0.405), and `packages.lock.json`
+records it. Under roll-forward, a newer SDK on a machine or runner
+changed that entry, and CI's locked restore failed until the pin moved.
+
+Moving the SDK is a deliberate change on `feat/v<next-version>`: one
+commit moves `global.json`, `mise.toml` and the lock files together.
+Install the new SDK (`mise install`), regenerate the lock files on it
+with `dotnet restore Jspassgen.slnx --force-evaluate`, and check that
+`CI=true dotnet restore Jspassgen.slnx --locked-mode --force` passes.
+
+Dependabot (`dotnet-sdk`, weekly) opens a pull request into `main` for
+each new SDK release. It moves `global.json` only, so its own CI fails
+the version check, and the locked restore too when the new SDK asks for
+another `Microsoft.NET.ILLink.Tasks`. Do not merge it: fold it into
+`feat/v<next-version>` together with `mise.toml` and the lock files
+regenerated on the new SDK, as above, once the release is at least
+seven days old, and close it with a link to the release pull request.
 
 ## Every CI gate, locally
 
@@ -31,7 +62,7 @@ in the commit body.
 | Unit tests with 100 % line and branch coverage | `make coverage` | `ci.yml` Build and unit tests |
 | Package build with package validation | `make pack` | `ci.yml` Build and unit tests (Linux) |
 | Vulnerable packages | `make audit` | `ci.yml` Vulnerable packages |
-| Version references agree | `make verify-versions` | `ci.yml` Release versions agree |
+| Version references agree; `mise.toml` and `global.json` pin one SDK | `make verify-versions` | `ci.yml` Release versions agree |
 | Halstead difficulty ≤ 30 | `make halstead` | `ci.yml` Complexity |
 | markdownlint, codespell, REUSE | `make docs-lint` | `docs-lint.yml` |
 | Signed-off-by on every commit | `git log --format=%B` | `dco.yml` |

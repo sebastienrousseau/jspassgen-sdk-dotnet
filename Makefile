@@ -43,7 +43,8 @@ audit:
 	echo "$$out"; \
 	if echo "$$out" | grep -q "has the following vulnerable packages"; then exit 1; fi
 
-# Every file that states the version agrees with the csproj.
+# Every file that states the version agrees with the csproj, and
+# mise.toml pins the .NET SDK that global.json names.
 verify-versions:
 	scripts/verify-release-versions
 

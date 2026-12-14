@@ -8,6 +8,46 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The version follows the jspassgen suite and moves by `0.0.1`.
 
+## [0.0.26] - 2026-12-10
+
+The suite's fifth lockstep release. The library's API and behaviour
+are unchanged from 0.0.25.
+
+### Added
+
+- The README's Security section links the project's [OpenSSF Best
+  Practices entry](https://www.bestpractices.dev/projects/17856), which
+  reached the passing level on 2026-12-09.
+
+### Fixed
+
+- The roadmap lists 0.0.25 among the `Jspassgen` versions on NuGet; it
+  still stopped at 0.0.24 after 0.0.25 was published.
+
+### Changed
+
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed.
+- The version is `0.0.26`, in lockstep with the jspassgen suite.
+- `global.json` no longer rolls forward (`"rollForward": "disable"`):
+  the .NET SDK it pins, 10.0.405, is the only one that builds the
+  repository, locally and in CI. A newer SDK installed on a machine or
+  runner can no longer change the `Microsoft.NET.ILLink.Tasks` entry
+  in the library's lock file and fail CI's locked restore. Building
+  now needs exactly SDK 10.0.405, and moving it is a deliberate change
+  of `global.json`, `mise.toml` and the lock files together.
+- `scripts/verify-release-versions` (`make verify-versions`, CI's
+  Release versions agree job) also fails when `mise.toml` pins another
+  .NET SDK than `global.json`.
+- Dependabot proposes .NET SDK updates (the `dotnet-sdk` ecosystem,
+  weekly). Each pull request is folded into the release branch together
+  with `mise.toml` and the lock files regenerated on the new SDK.
+- `mise.toml` pins Node.js 24.23.0 instead of the floating `24`. It
+  bundles npm 11.21.3, which knows the `min-release-age` setting;
+  npm 11.9.0 (Node.js 24.14.0) warns that it is an unknown config.
+
 ## [0.0.25] - 2026-12-08
 
 The suite's fourth lockstep release. The library's API and behaviour
